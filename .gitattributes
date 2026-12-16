@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.docx binary
+*.pptx binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+
+# 保留归档文件的原始字节
+archive/** -text

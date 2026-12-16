@@ -1,0 +1,33 @@
+# Python 缓存和本地环境
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+
+# 编辑器、操作系统与 Office 临时文件
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.~lock.*#
+*.swp
+*.tmp
+
+# 文档构建中间产物
+/build/
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.log
+
+# 本地提交副本，不影响源文件和引用的图表
+/submission/
+archive/
