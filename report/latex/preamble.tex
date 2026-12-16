@@ -1,0 +1,90 @@
+% !TeX root = main.tex
+\defaultCJKfontfeatures{}
+\xeCJKsetup{CheckSingle=true}
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\usepackage[top=27mm,bottom=26mm,left=27mm,right=27mm,headheight=16pt,headsep=7mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx,booktabs,tabularx,longtable,caption}
+\usepackage{xcolor,tikz,fancyhdr,listings}
+\usetikzlibrary{arrows.meta}
+\usepackage[backend=biber,style=gb7714-2015,sorting=none]{biblatex}
+\DeclareFieldFormat{url}{\newline\url{#1}}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=0]{hyperref}
+\usepackage{bookmark}
+
+\definecolor{ink}{HTML}{16354A}
+\definecolor{accent}{HTML}{924217}
+\definecolor{slate}{HTML}{496477}
+\definecolor{hairline}{HTML}{B0C3CA}
+\linespread{1.25}
+\setlength{\parindent}{2em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\ctexset{
+  contentsname={目录},
+  chapter={
+    format=\centering\sffamily\bfseries\color{ink}\zihao{3},
+    beforeskip=0pt,afterskip=1.4em,aftername=\quad
+  },
+  section={
+    format=\raggedright\sffamily\bfseries\color{ink}\zihao{4},
+    beforeskip=1em,afterskip=.45em
+  },
+  subsection={
+    format=\raggedright\sffamily\bfseries\zihao{-4},
+    beforeskip=.8em,afterskip=.3em
+  }
+}
+
+% 每章首页也使用相同页眉。无编号标题统一写入目录和书签。
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\sffamily\small\color{slate}抽象代数课程报告}
+  \fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{.4pt}
+}
+\pagestyle{plain}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\newcommand{\reportchapter}[1]{%
+  \chapter*{#1}\markboth{#1}{}\addcontentsline{toc}{chapter}{#1}%
+}
+
+\newtheoremstyle{report}{.65em}{.4em}{\normalfont}{}%
+  {\sffamily\bfseries\color{ink}}{}{1em}{}
+\theoremstyle{report}
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem*{remark}{注}
+\renewcommand{\proofname}{证明}
+\renewenvironment{proof}[1][\proofname]{%
+  \par\pushQED{\qed}\normalfont
+  \topsep=.45em\relax
+  \trivlist\item[\hskip\labelsep\sffamily\bfseries #1]\ignorespaces
+}{\popQED\endtrivlist}
+\newcommand{\bits}[1]{\texttt{#1}}
+
+\captionsetup{font=small,labelfont=bf,labelsep=quad,skip=6pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.22}
+\setlength{\textfloatsep}{1em}
+\setlength{\intextsep}{1em}
+\lstset{
+  language=Python,basicstyle=\small\ttfamily,columns=fullflexible,
+  keepspaces=true,breaklines=true,showstringspaces=false,
+  keywordstyle=\bfseries\color{ink},commentstyle=\color{slate},
+  numbers=left,numberstyle=\scriptsize\color{slate},numbersep=9pt,
+  xleftmargin=2em,frame=lines,rulecolor=\color{hairline}
+}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{.65em}

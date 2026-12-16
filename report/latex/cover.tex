@@ -1,0 +1,40 @@
+% !TeX root = main.tex
+\thispagestyle{empty}
+\begingroup
+\centering
+\vspace*{4mm}
+{\sffamily\color{slate}\zihao{4}抽象代数课程报告\par}
+\vspace{3mm}
+{\color{hairline}\hrule height .7pt}
+\vspace{21mm}
+{\sffamily\bfseries\color{ink}\fontsize{26bp}{36bp}\selectfont
+ 有限域上线性码的代数构造\par}
+\vspace{4mm}
+{\sffamily\color{ink}\zihao{2}——循环码与理想的联系\par}
+\vfill
+% 从 g 的系数串出发，每条有向弧表示在商环中乘一次 x。
+\begin{tikzpicture}
+  \foreach \i/\word in {0/1101000,1/0110100,2/0011010,3/0001101,
+                         4/1000110,5/0100011,6/1010001}{
+    \pgfmathsetmacro{\ang}{90-360*\i/7}
+    \draw[-{Stealth[length=2.3mm]},line width=.7pt,slate]
+      ({\ang-4}:32mm) arc[start angle={\ang-4},delta angle={-360/7+8},radius=32mm];
+    \ifnum\i=0
+      \fill[accent] (\ang:32mm) circle (1.55mm);
+      \node[font=\large\ttfamily\bfseries,text=accent] at (\ang:41mm) {\word};
+    \else
+      \fill[ink] (\ang:32mm) circle (1.1mm);
+      \pgfmathsetmacro{\distance}{41+7*abs(cos(\ang))}
+      \node[font=\large\ttfamily,text=ink] at (\ang:\distance mm) {\word};
+    \fi
+  }
+  \node[text=ink,font=\LARGE] at (0,3mm) {$x^7=1$};
+  \node[text=slate,font=\small] at (0,-6mm) {$\mathbb F_2[x]/(x^7-1)$};
+\end{tikzpicture}\par
+\vfill
+\ifdefempty{\reportauthor}{}{%
+  {\large\reportauthor\par}\vspace{4mm}
+}
+{\large\reportdate\par}
+\vspace*{6mm}
+\endgroup

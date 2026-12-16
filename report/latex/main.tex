@@ -1,0 +1,53 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=none,oneside,openany]{ctexrep}
+\input{preamble}
+\addbibresource{../../references/references.bib}
+
+% 署名可填姓名、学号或项目组成员。留空时封面不显示署名行。
+\newcommand{\reportauthor}{}
+\newcommand{\reportdate}{2026 年 12 月}
+\hypersetup{
+  pdftitle={有限域上线性码的代数构造——循环码与理想的联系},
+  pdfauthor={\reportauthor},pdfsubject={抽象代数课程报告}
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{cover}
+\clearpage
+\pagenumbering{Roman}
+\hypersetup{pageanchor=true}
+\markboth{目录}{目录}
+\pdfbookmark[0]{目录}{contents}
+\begingroup
+  \linespread{1.04}\selectfont
+  \tableofcontents
+\endgroup
+\input{chapters/abstracts}
+
+\clearpage
+\pagenumbering{arabic}
+\reportchapter{引言}\label{ch:intro}
+\input{chapters/introduction}
+
+\chapter{循环码与商环理想}\label{ch:1}
+\input{chapters/ch1}
+\chapter{二元汉明循环码的构造}\label{ch:2}
+\input{chapters/ch2}
+\chapter{校验子译码与纠错能力}\label{ch:3}
+\input{chapters/ch3}
+\chapter{编解码仿真与结果分析}\label{ch:4}
+\input{chapters/ch4}
+\chapter{循环码的存在性与参数限制}\label{ch:5}
+\input{chapters/ch5}
+
+\reportchapter{结论}\label{ch:conclusion}
+\input{chapters/conclusion}
+\appendix
+\setcounter{chapter}{1}
+\reportchapter{附录}\label{ch:appendix}
+\input{chapters/appendix}
+
+\reportchapter{参考文献}
+\printbibliography[heading=none]
+\end{document}

@@ -1,0 +1,37 @@
+% !TeX root = ../main.tex
+\section{从三次因子得到四个基向量}
+
+回到引言中的问题。要用七位码字传送四位消息，式~\eqref{eq:dimension} 要求生成多项式的次数恰为 $7-4=3$。在 $\mathbb F_2$ 中，加法和减法相同。分解得到\cite[366--367]{judson2012}
+\[
+x^7-1=(x+1)(x^3+x+1)(x^3+x^2+1).
+\]
+这里有两个三次因子可选。取 $g(x)=1+x+x^3$，令 $C$ 对应于 $R_7$ 中由 $g$ 的剩余类生成的理想。由命题~\ref{prop:dimension}，四位消息的坐标正好给出 $g,xg,x^2g,x^3g$ 这四个基向量的系数。编码公式为
+\begin{equation}\label{eq:encoder}
+c(x)=(m_0+m_1x+m_2x^2+m_3x^3)g(x).
+\end{equation}
+右边的次数至多为 6，直接读出系数即可。四个消息位各有两种选择，共有 $2^4=16$ 个码字。例如消息 \bits{1000} 对应 $m(x)=1$，于是 $c(x)=1+x+x^3$，按低次项在前的顺序补足七位，得到 \bits{1101000}。
+
+\section{奇偶检查规则的由来}
+
+为什么引言中只检查第 1、3、4、5 位？把四个基向量的系数排成四行，就得到这套编码的生成矩阵\cite[3]{ucsd18}。表~\ref{tab:basis} 将上述四个位置单独抽出。
+
+\begin{table}[htbp]
+\centering
+\caption{编码基向量及其在指定位置上的取值}\label{tab:basis}
+\begin{tabular*}{.89\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+\toprule
+基向量 & 七位系数串 & 第 1、3、4、5 位 \\
+\midrule
+$g$ & \bits{1101000} & \bits{1010} \\
+$xg$ & \bits{0110100} & \bits{0101} \\
+$x^2g$ & \bits{0011010} & \bits{0110} \\
+$x^3g$ & \bits{0001101} & \bits{0011} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+每行抽出的四位中都有两个 1。取四个坐标的模二和是线性运算，因此任意码字都满足
+\begin{equation}\label{eq:parity}
+c_0+c_2+c_3+c_4=0.
+\end{equation}
+循环右移后仍是码字，故同一条规则可以反复使用。它能让接收方察觉单错，但一次检查只给出一个奇偶值。如果要区分无错和七种单错，就需要区分八种情形。恰好，除以三次多项式 $g$ 所得的余数有三个二元系数，也有八种取值。

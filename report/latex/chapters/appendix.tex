@@ -1,0 +1,65 @@
+% !TeX root = ../main.tex
+\section{运行仿真与核对结果}
+
+解压随报告提交的“编码仿真程序.zip”，在同时包含 \texttt{README.txt} 和 \texttt{simulation/} 的目录打开终端。程序仅使用 Python 3.12 标准库。下文用 \texttt{python} 表示该版本的解释器，若本机使用其他命令或完整路径，只需替换每行开头的 \texttt{python}。
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\texttt{simulation/} 中的文件或目录 & 用途 \\
+\midrule
+\texttt{codec.py}      & 编码、多项式除法、校验子计算与查表译码 \\
+\texttt{experiment.py} & 枚举码字、比较距离、统计不同错误下的译码结果 \\
+\texttt{tests/}         & 检查编解码、穷举统计和文件导出 \\
+\texttt{export.py}      & 导出三张数据表和双错位置图 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent 依次运行以下四条命令。
+\begin{lstlisting}[language={},numbers=none,xleftmargin=0pt]
+python -B -m simulation.codec
+python -B -m simulation.experiment
+python -B -m unittest discover -s simulation/tests -v
+python -B -m simulation.export
+\end{lstlisting}
+
+\noindent\textbf{手算示例}\quad 第一条命令将消息 \bits{1000} 编为 \bits{1101000}，分别模拟例~\ref{ex:single} 和例~\ref{ex:double}。下表中的翻转位置从左往右计数，首位为第 1 位。
+
+\begin{center}
+\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+实际翻转位置 & 接收向量 & 校验子 & 按表翻转位置 & 译出消息 & 结果 \\
+\midrule
+7 & \bits{1101001} & \bits{101} & 7 & \bits{1000} & 恢复 \\
+1、2 & \bits{0001000} & \bits{110} & 4 & \bits{0000} & 误纠 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\noindent\textbf{穷举与测试}\quad 第二条命令应给出 16 个不同码字，循环右移封闭，120 对码字的最小距离为 3。共 464 次传输，112 次单错均纠正，336 次双错均误纠，分组结果见表~\ref{tab:transmissions}。第三条命令运行 16 项测试，全部通过时末行显示 \texttt{OK}。
+
+\medskip
+\noindent\textbf{数据文件}\quad 第四条命令将数据写入 \texttt{results/}。在 \texttt{tables/} 下，可用 \texttt{codewords.csv} 查码字，用 \texttt{syndromes.csv} 查校验子，用 \texttt{transmissions.csv} 核对传输统计。在 \texttt{figures/} 下打开 \texttt{double\_errors.svg} 即可查看图~\ref{fig:double-errors}。用电子表格软件导入数据时，宜将二进制串所在列设为文本，以保留开头的零。
+
+\clearpage
+\section{编码与译码的实现}
+
+以下摘录自 \texttt{simulation/codec.py}，左侧行号与源文件一致。程序取 $N=7$、$K=4$，用 \texttt{G = (1, 1, 0, 1)} 存储 $g=1+x+x^3$ 的系数。下标 $i$ 对应 $x^i$，也就是从左数第 $i+1$ 位。\lstinline|^=| 表示按位异或并写回，在这里实现模二加法。
+
+\begingroup
+\linespread{1.02}\selectfont
+\lstset{basicstyle=\footnotesize\ttfamily}
+\lstinputlisting[firstline=15,lastline=38,firstnumber=15]{../../simulation/codec.py}
+\endgroup
+
+\noindent\texttt{syndrome} 取长除法返回的余数。程序预先在全零向量上逐一翻转七个位置，以各自的余数为键、位置为值建立字典 \texttt{SINGLE\_ERRORS}，即表~\ref{tab:syndrome} 的七个非零校验子所对应的查找表。译码器只接收七位串，不读取实际翻转位置。
+
+\begingroup
+\linespread{1.02}\selectfont
+\lstinputlisting[firstline=76,lastline=82,firstnumber=76,basicstyle=\footnotesize\ttfamily]{../../simulation/codec.py}
+\endgroup
+
+\noindent 第 81 行取商作为译出消息。是否误纠由仿真程序比较译出消息和原消息判定。

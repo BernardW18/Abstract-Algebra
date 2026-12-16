@@ -21,6 +21,7 @@ desktop.ini
 
 # 文档构建中间产物
 /build/
+/report/latex/build/
 *.aux
 *.fls
 *.fdb_latexmk

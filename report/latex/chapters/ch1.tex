@@ -1,0 +1,63 @@
+% !TeX root = ../main.tex
+\section{从循环移位到商环}
+
+怎样设计一套编码规则，让每个码字移位后仍然合法？先把引言中的七位码推广到一般的码长 $n$。设 $\mathbb F_q$ 是含 $q$ 个元素的有限域。
+
+\begin{definition}
+向量空间 $\mathbb F_q^n$ 的一个 $k$ 维子空间 $C$ 称为 $[n,k]$ 线性码，其中的向量称为码字。若每个码字 $c$ 循环右移一位后仍在 $C$ 中，就称 $C$ 为循环码。
+\end{definition}
+
+两个向量的汉明距离等于它们对应坐标中取值不同的个数。当 $C$ 至少含两个码字时，记不同码字间的最小汉明距离为 $d$，用 $[n,k,d]$ 同时标明码长、维数和最小距离。
+
+把循环右移一位的操作记为 $T$。由于 $T^n=\mathrm{id}$，对一次右移封闭就保证了对任意次循环移位封闭。为了用代数运算表示 $T$，把向量从左到右的坐标按次数递增的顺序写成多项式的系数\cite[4--7]{ucsd17}。
+\[
+(c_0,c_1,\ldots,c_{n-1})\longleftrightarrow
+c(x)=c_0+c_1x+\cdots+c_{n-1}x^{n-1}.
+\]
+乘以 $x$ 恰好让每一项右移一位，唯独末位变成了 $c_{n-1}x^n$。要让它回到常数项，可以取商环 $R_n=\mathbb F_q[x]/(x^n-1)$，使得 $x^n=1$。于是
+\[
+xc(x)\equiv c_{n-1}+c_0x+\cdots+c_{n-2}x^{n-1}\pmod{x^n-1}.
+\]
+右边的系数依次是 $(c_{n-1},c_0,\ldots,c_{n-2})$，正好组成 $Tc$。由带余除法，每个剩余类有唯一的次数小于 $n$ 的代表元，约定零多项式也在其中。因此有线性双射
+\begin{equation}\label{eq:shift}
+\varphi\colon\mathbb F_q^n\longrightarrow R_n,\qquad
+c\longmapsto[c(x)]_{x^n-1},\qquad
+\varphi(Tc)=x\varphi(c).
+\end{equation}
+
+\section{为什么循环码恰好对应理想}
+
+\begin{theorem}\label{thm:ideal}
+在映射 $\varphi$ 下，$\mathbb F_q$ 上长度为 $n$ 的线性循环码与 $R_n$ 的理想一一对应。
+\end{theorem}
+
+\begin{proof}
+设 $C$ 是循环码，$I=\varphi(C)$。由线性，$I$ 是 $R_n$ 的加法子群。若 $f\in I$，由式~\eqref{eq:shift} 可知 $f,xf,\ldots,x^{n-1}f$ 都在 $I$ 中。任取 $a(x)=\sum_{i=0}^{n-1}a_ix^i\in R_n$，线性允许我们把这些移位结果组合起来，故
+\[
+a(x)f=\sum_{i=0}^{n-1}a_i x^if\in I.
+\]
+这就证明了理想的吸收性。反过来，若 $I$ 是理想，则它对加法和乘常数封闭，故 $\varphi^{-1}(I)$ 是线性码。又因 $I$ 对乘 $x$ 封闭，所对应的码也对循环右移封闭。由于 $\varphi$ 是双射，这两个过程互为逆过程。
+\end{proof}
+
+\section{生成多项式与维数}
+
+现在只需求出 $R_n$ 的理想。记自然投影为 $\pi\colon\mathbb F_q[x]\to R_n$。理想对应定理把 $R_n$ 中的理想 $I$ 唯一地对应到多项式环中包含 $\ker\pi=(x^n-1)$ 的理想 $\pi^{-1}(I)$。域上的多项式环是主理想整环\cite[254,281]{judson2012}，故 $\pi^{-1}(I)=(g)$。这个原像含有非零多项式 $x^n-1$，其生成元只差一个非零常数倍，要求首一便唯一确定了 $g$。又有
+\[
+(x^n-1)\subseteq(g)\quad\Longleftrightarrow\quad g\mid x^n-1.
+\]
+因此每个循环码都有唯一的首一因子 $g$ 作为生成多项式。反过来，每个这样的因子都给出一个码理想 $I=(\pi(g))$。
+
+\begin{proposition}\label{prop:dimension}
+设 $r=\deg g$，则 $x^ig$（$0\le i<n-r$）的剩余类构成 $I$ 的一组基，故
+\begin{equation}\label{eq:dimension}
+\boxed{k=\dim_{\mathbb F_q}C=n-\deg g}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+若 $r=n$，则 $g=x^n-1$，对应零码，基为空集。以下设 $r<n$。对任一非零码字，取次数小于 $n$ 的代表元 $c(x)$。它属于 $\pi^{-1}(I)=(g)$，故可写成 $m(x)g(x)$，且 $\deg m<n-r$。由此可知 $g,xg,\ldots,x^{n-r-1}g$ 的剩余类张成 $I$。
+
+这些多项式的次数依次为 $r,r+1,\ldots,n-1$。在线性组合中，若至少有一个系数非零，则系数非零的各项中次数最高的一项无法被抵消。所得多项式非零且次数小于 $n$，在商环中也不可能为零，故上述剩余类线性无关。
+\end{proof}
+
+这个证明同时给出了编码方法\cite[8--13]{ucsd17}。把消息的 $k$ 个坐标依次作为 $m(x)$ 的系数，乘以 $g(x)$ 就得到对应的码字。基展开的唯一性保证了不同消息会得到不同的码字。
