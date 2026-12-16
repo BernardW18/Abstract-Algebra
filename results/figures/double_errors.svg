@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="612"
+    viewBox="0 0 1000 612" role="img" aria-labelledby="title desc"
+    font-family="Arial, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"
+    font-size="20" fill="#16354A">
+<title id="title">两位出错时，单错译码器会误翻哪一位？</title>
+<desc id="desc">行、列分别对应两个出错位置。第 1、2 位出错时会误翻第 4 位。</desc>
+<rect width="1000" height="612" fill="white"/>
+<text x="44" y="49" font-size="31" font-weight="bold">两位出错时，单错译码器会误翻哪一位？</text>
+<text x="44" y="86">行、列表示实际出错的两个位置，交叉处的数字表示译码器按校验子翻转的位置。</text>
+<g text-anchor="middle" font-weight="bold" fill="#416578">
+<text x="76" y="134" font-size="18">i / j</text>
+<text x="130" y="134">1</text>
+<text x="76" y="185">1</text>
+<rect x="160" y="151" width="52" height="52" rx="4" fill="#984311"/><text id="pair-1-2" x="186" y="186" font-size="26" fill="white">4</text>
+<rect x="216" y="151" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-1-3" x="242" y="186" font-size="26" fill="#153B52">7</text>
+<rect x="272" y="151" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-1-4" x="298" y="186" font-size="26" fill="#153B52">2</text>
+<rect x="328" y="151" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-1-5" x="354" y="186" font-size="26" fill="#153B52">6</text>
+<rect x="384" y="151" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-1-6" x="410" y="186" font-size="26" fill="#153B52">5</text>
+<rect x="440" y="151" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-1-7" x="466" y="186" font-size="26" fill="#153B52">3</text>
+<text x="186" y="134">2</text>
+<text x="76" y="241">2</text>
+<rect x="104" y="207" width="52" height="52" rx="4" fill="#984311"/><text id="pair-2-1" x="130" y="242" font-size="26" fill="white">4</text>
+<rect x="216" y="207" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-2-3" x="242" y="242" font-size="26" fill="#153B52">5</text>
+<rect x="272" y="207" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-2-4" x="298" y="242" font-size="26" fill="#153B52">1</text>
+<rect x="328" y="207" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-2-5" x="354" y="242" font-size="26" fill="#153B52">3</text>
+<rect x="384" y="207" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-2-6" x="410" y="242" font-size="26" fill="#153B52">7</text>
+<rect x="440" y="207" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-2-7" x="466" y="242" font-size="26" fill="#153B52">6</text>
+<text x="242" y="134">3</text>
+<text x="76" y="297">3</text>
+<rect x="104" y="263" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-3-1" x="130" y="298" font-size="26" fill="#153B52">7</text>
+<rect x="160" y="263" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-3-2" x="186" y="298" font-size="26" fill="#153B52">5</text>
+<rect x="272" y="263" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-3-4" x="298" y="298" font-size="26" fill="#153B52">6</text>
+<rect x="328" y="263" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-3-5" x="354" y="298" font-size="26" fill="#153B52">2</text>
+<rect x="384" y="263" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-3-6" x="410" y="298" font-size="26" fill="#153B52">4</text>
+<rect x="440" y="263" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-3-7" x="466" y="298" font-size="26" fill="#153B52">1</text>
+<text x="298" y="134">4</text>
+<text x="76" y="353">4</text>
+<rect x="104" y="319" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-4-1" x="130" y="354" font-size="26" fill="#153B52">2</text>
+<rect x="160" y="319" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-4-2" x="186" y="354" font-size="26" fill="#153B52">1</text>
+<rect x="216" y="319" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-4-3" x="242" y="354" font-size="26" fill="#153B52">6</text>
+<rect x="328" y="319" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-4-5" x="354" y="354" font-size="26" fill="#153B52">7</text>
+<rect x="384" y="319" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-4-6" x="410" y="354" font-size="26" fill="#153B52">3</text>
+<rect x="440" y="319" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-4-7" x="466" y="354" font-size="26" fill="#153B52">5</text>
+<text x="354" y="134">5</text>
+<text x="76" y="409">5</text>
+<rect x="104" y="375" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-5-1" x="130" y="410" font-size="26" fill="#153B52">6</text>
+<rect x="160" y="375" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-5-2" x="186" y="410" font-size="26" fill="#153B52">3</text>
+<rect x="216" y="375" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-5-3" x="242" y="410" font-size="26" fill="#153B52">2</text>
+<rect x="272" y="375" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-5-4" x="298" y="410" font-size="26" fill="#153B52">7</text>
+<rect x="384" y="375" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-5-6" x="410" y="410" font-size="26" fill="#153B52">1</text>
+<rect x="440" y="375" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-5-7" x="466" y="410" font-size="26" fill="#153B52">4</text>
+<text x="410" y="134">6</text>
+<text x="76" y="465">6</text>
+<rect x="104" y="431" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-6-1" x="130" y="466" font-size="26" fill="#153B52">5</text>
+<rect x="160" y="431" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-6-2" x="186" y="466" font-size="26" fill="#153B52">7</text>
+<rect x="216" y="431" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-6-3" x="242" y="466" font-size="26" fill="#153B52">4</text>
+<rect x="272" y="431" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-6-4" x="298" y="466" font-size="26" fill="#153B52">3</text>
+<rect x="328" y="431" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-6-5" x="354" y="466" font-size="26" fill="#153B52">1</text>
+<rect x="440" y="431" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-6-7" x="466" y="466" font-size="26" fill="#153B52">2</text>
+<text x="466" y="134">7</text>
+<text x="76" y="521">7</text>
+<rect x="104" y="487" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-7-1" x="130" y="522" font-size="26" fill="#153B52">3</text>
+<rect x="160" y="487" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-7-2" x="186" y="522" font-size="26" fill="#153B52">6</text>
+<rect x="216" y="487" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-7-3" x="242" y="522" font-size="26" fill="#153B52">1</text>
+<rect x="272" y="487" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-7-4" x="298" y="522" font-size="26" fill="#153B52">5</text>
+<rect x="328" y="487" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-7-5" x="354" y="522" font-size="26" fill="#153B52">4</text>
+<rect x="384" y="487" width="52" height="52" rx="4" fill="#E4F0F4"/><text id="pair-7-6" x="410" y="522" font-size="26" fill="#153B52">2</text>
+</g>
+<path d="M536 126V543" stroke="#BCD1DA" stroke-width="2"/>
+<g transform="translate(578 0)">
+<text y="155" fill="#984311" font-size="25" font-weight="bold">第 1、2 位出错，误翻第 4 位</text>
+<g font-size="21">
+<text y="217">发送码字</text>
+<text y="266">接收向量</text>
+<text y="315">校验子</text>
+<text y="364">纠正后码字</text>
+</g>
+<g font-family="Consolas, Courier New, monospace" font-size="26" letter-spacing="5">
+<text x="158" y="217">1101000</text>
+<text x="158" y="266">0001000</text>
+<text x="158" y="315" fill="#984311">110</text>
+<text x="158" y="364">0000000</text>
+</g>
+<path d="M0 397H370" stroke="#BCD1DA" stroke-width="2"/>
+<text y="448">每对出错位置均测试了 16 条消息。</text>
+<text y="485">只要出错位置相同，译码器就会</text>
+<text y="522">翻转同一个原本正确的位。</text>
+</g>
+<text x="44" y="586" font-size="18" fill="#416578">对称的两格代表同一对出错位置。共 21 对，合计 336 组双错传输。</text>
+</svg>
