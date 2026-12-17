@@ -8,11 +8,15 @@
 
 先读 [课程题目与报告模板原文](REQUIREMENTS.md)，再对照[进度清单](#课程要求与进度)和[分阶段执行方案](PLAN.md)。[协作说明](AGENTS.md)记录环境、位序与工作稿位置。课程规定和项目组拟定的章节安排分别保存。
 
-**当前进度**　阶段一至四已验收。下一步为阶段五，制作汇报 PPT 并联合检查提交材料。数学推导见[主稿](report/报告.md)，实验与图表见[运行说明](simulation/README.md)，引文定位见[文献核对表](references/README.md)。
+**当前进度**　阶段一至五已验收。报告、仿真程序和汇报 PPT 的本地副本已备齐，尚未对外提交。数学推导见[主稿](report/报告.md)，实验与图表见[运行说明](simulation/README.md)，引文定位见[文献核对表](references/README.md)。
+
+**汇报安排**　单人讲解 5 分钟，另有 3 分钟答辩。共 7 页，含封面。用接收串 `1101001` 讲解寻找出错位置的过程，最后 20 秒用九位码做简短拓展。PPT 不设答疑备用页。
+
+**阶段五成果**　[可编辑 PPT](slides/output/项目汇报.pptx) · [放映 PDF](slides/output/项目汇报.pdf) · [单人讲稿](slides/script.md) · [口头答辩提要](slides/questions.md) · [排练与维护说明](slides/README.md)
 
 **阶段四成果**　[完整报告 PDF（18 页）](report/output/有限域上线性码的代数构造——循环码与理想的联系.pdf) · [编码仿真程序 ZIP](report/output/编码仿真程序.zip) · [重建与修改说明](report/latex/README.md)
 
-**署名约定**　封面与 PDF 元数据暂不署名。如需加入成员信息，在 [main.tex](report/latex/main.tex) 中填写 `\reportauthor`。
+**署名约定**　报告和汇报文件均暂不署名。报告的可选署名字段为 [main.tex](report/latex/main.tex) 中的 `\reportauthor`。
 
 ## 阶段一至三的验收结果
 
@@ -28,13 +32,13 @@
 | [report/报告.md](report/报告.md) | Markdown 主稿，涵盖数学推导、示例、实验和分析 |
 | [report/latex/main.tex](report/latex/main.tex) | 完整报告入口，见[编译说明](report/latex/README.md) |
 | [report/build.py](report/build.py) | 验证仿真附件、生成排版用图表并将 PDF 和程序包写入 [report/output/](report/output/) |
-| [slides/](slides/) | 汇报 PPT 的可编辑源文件及讲稿 |
+| [slides/](slides/) | [逐页大纲与时间分配](slides/outline.md)、汇报文件、讲稿、答辩提要及页面源码 |
 | [simulation/](simulation/) | 编解码程序、运行说明和 `tests/` 测试用例。见[仿真约定](simulation/README.md) |
 | [results/tables/](results/tables/) | 程序生成的校验子表、码字表和实验统计 |
 | [results/figures/](results/figures/) | 双错位置图的 SVG 原图，Markdown 直接引用，LaTeX 使用程序转换的矢量 PDF |
 | [references/](references/) | 书目信息、引用页码和阅读笔记 |
 | `archive/2026-12-13/报告.md` | 仅本地保留的只读原稿，目录日期取自文件最后修改时间 |
-| `submission/` | 本地待交文件夹。定稿后集中放入报告、程序和 PPT 的提交副本 |
+| `submission/` | 本地待交文件夹。仅含 18 页报告 PDF、编码仿真程序 ZIP 和 7 页可编辑 PPTX |
 
 ## 课程要求与进度
 
@@ -48,8 +52,10 @@
 - [x] 4.1–4.3　建立中文数学模板，核实四项文献，同步两份稿件中的理论章节。
 - [x] 4.4–4.6　完成实验分析及其余章节，核对中英文摘要、附录、正文引文与程序输出。对全部 128 个七位向量核验三次奇偶检查还原校验子的公式。
 - [x] 4.7　逐页核验完整报告。空目录重建的 18 页文字和渲染结果与正式版一致。附件独立解压后通过 16 项测试，所生成的三张表和一张图均与项目结果逐字节一致。
-- [ ] 制作汇报 PPT，检查公式、图表和实验数据与报告一致。
-- [ ] 在 `submission/` 中逐项检查报告、可运行的仿真程序和汇报 PPT。
+- [x] 5.1　确定单人汇报的逐页大纲，讲解目标 4 分 40 秒，预留 20 秒机动。
+- [x] 5.2–5.4　确定投影版式，完成从同一条接收串出发的七页汇报。
+- [x] 5.5–5.6　完成单人讲稿与八道答辩题。逐页检查放映 PDF，在本机 PowerPoint 验证五张原生表格与正文母版可编辑。时长按口播字数估算，未按本人语速实测。
+- [x] 5.7　核对 `submission/` 中三份文件与正式输出的 SHA-256。提交版程序解压后通过 16 项测试，三表一图与项目结果逐字节一致。
 
 ## 工作约定
 
