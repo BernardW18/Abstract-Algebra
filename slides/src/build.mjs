@@ -4,12 +4,13 @@ import fs from 'node:fs/promises';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { buildPages } from './pages.mjs';
-import { compose } from './compose.mjs';
+import { compose, extraLabels } from './compose.mjs';
+import { prepareMath } from './math.mjs';
 
 const skill = process.argv[2];
 if (!skill) throw Error('请传入演示文稿技能目录。');
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const dir = path.join(root, 'build', 'stage5');
+const dir = path.join(root, 'build', 'ppt-tex');
 const here = createRequire(pathToFileURL(process.execPath));
 const {Presentation, PresentationFile, FileBlob} =
   await import(pathToFileURL(here.resolve('@oai/artifact-tool')));
@@ -20,11 +21,14 @@ const fontPolicy = {basis:'design',families:['Microsoft YaHei']};
 await fs.mkdir(dir,{recursive:true});
 const file = process.argv[3] || path.join(dir,'candidate.pptx');
 if (!process.argv[3]) {
+  const math = await prepareMath(pages,dir,extraLabels);
   const deck = Presentation.create({slideSize:{width:1280,height:720}});
-  await compose({presentation:deck,input:{pages}});
+  await compose({presentation:deck,input:{pages},math});
   await (await PresentationFile.exportPptx(deck)).save(file);
-  // 仅改导出器的默认文档属性，作者留空，与未署名报告一致。
+  // 在导出的 PNG 之外嵌入矢量公式。作者留空，与未署名报告一致。
   const archive = await here('jszip').loadAsync(await fs.readFile(file));
+  const count = await math.embed(archive);
+  console.log('Embedded',count,'LaTeX formulas');
   const prop = 'docProps/core.xml';
   const title = pages[0].title.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   const metadata = (await archive.file(prop).async('string'))

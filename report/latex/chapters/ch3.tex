@@ -1,30 +1,47 @@
 % !TeX root = ../main.tex
-\section{校验子与八元域}
+% 将陪集代表系及其校验子表排在同一页。
+\begingroup
+\linespread{1.13}\selectfont
+\setlength{\abovedisplayskip}{.35em}
+\setlength{\belowdisplayskip}{.35em}
+\setlength{\intextsep}{.5em}
+\ctexset{section={beforeskip=.75em,afterskip=.35em}}
+\section{校验子与商环}
 
-接收方不知道发送了哪个码字，却知道每个码字都是 $g$ 的倍数。我们把接收多项式 $y$ 除以 $g$，称所得的余数为校验子。模 $x^7-1$ 表示循环移位，模 $g$ 则检验 $y$ 是否属于码空间。两个商环之间有一个自然的环同态
+对七位向量 $v=(v_0,\ldots,v_6)$，记 $v(x)=\sum_{i=0}^6v_ix^i$ 为剩余类 $\varphi(v)=\pi(v(x))$ 的标准代表元。下文通过 $\varphi$ 将向量与相应的剩余类等同。定义校验子映射
 \begin{equation}\label{eq:syndrome}
 s\colon R_7\longrightarrow\mathbb F_2[x]/(g),\qquad
-[y]_{x^7-1}\longmapsto[y]_g.
+\pi(f)\longmapsto[f]_g.
 \end{equation}
-同一剩余类的两个代表元之差是 $x^7-1$ 的倍数。由于 $g\mid x^7-1$，它们除以 $g$ 的余数相同，故映射与代表元的选择无关。又因余数为零等价于 $g\mid y$，所以 $\ker s=(\pi(g))=\varphi(C)$，恰为第一章得到的码理想。
-
-设发送码字为 $c$，以多项式 $e$ 记录翻转的位置。由 $y=c+e$ 及 $s(c)=0$ 得
+由于 $g\mid x^7-1$，模 $x^7-1$ 同余的多项式必模 $g$ 同余，故 $s$ 与代表元的选取无关。剩余类的加法和乘法由多项式的相应运算诱导，且每个 $[f]_g$ 都有原像 $\pi(f)$，故 $s$ 是满环同态。由 $[f]_g=0\iff g\mid f$ 可知 $\ker s=(\pi(g))=I$。由环的第一同构定理\cite[254]{judson2012} 得
 \[
-s(y)=s(c)+s(e)=s(e).
+R_7/I\cong\mathbb F_2[x]/(g).
 \]
-因此校验子与原消息无关。若仅第 $i+1$ 位翻转，就有 $e=x^i$。七个位置会给出七个不同的余数吗？
+校验子 $s(v)$ 用 $v(x)$ 除以 $g$ 的余式 $s_0+s_1x+s_2x^2$ 表示。八种余式与 $I$ 的八个加法陪集一一对应，每个陪集含 $|I|=16$ 个元素。
 
-由于 $g(0)=g(1)=1$，三次式 $g$ 在 $\mathbb F_2$ 中无根，因而不可约。商环 $\mathbb F_2[x]/(g)$ 是以 $1,\alpha,\alpha^2$ 为基的八元域，其中 $\alpha=[x]_g$\cite[281,339]{judson2012}。由 $g\mid x^7-1$ 得 $\alpha^7=1$，而 $g$ 不整除 $x-1$，故 $\alpha\ne1$。由于 7 是素数，$\alpha$ 的乘法阶恰为 7。因此 $1,\alpha,\ldots,\alpha^6$ 两两不同，正好用尽八元域的七个非零元素。
+设发送码字为 $c$，错误向量为 $e$。因 $s(c)=0$，接收向量 $y=c+e$ 满足 $s(y)=s(e)$。
 
-从 $1$ 开始，每次乘 $x$，再用 $x^3\equiv 1+x\pmod g$ 降次。例如 $x^4\equiv x+x^2$，接着 $x^5\equiv x^2+x^3\equiv 1+x+x^2$。按 $s_0,s_1,s_2$ 的顺序写出余数 $s_0+s_1x+s_2x^2$ 的系数，得到表~\ref{tab:syndrome}。
+\noindent\textbf{纠错判据}\quad 设 $E\subseteq R_7$ 为已知的可能错误集合。对任意 $c\in C$ 和 $e\in E$，仅由接收向量 $y=c+e$ 唯一恢复 $c$ 的充要条件是 $s|_E$ 为单射。
 
-\begin{table}[htbp]
+\begin{proof}
+若 $s|_E$ 为单射，则 $s(y)$ 唯一确定 $e\in E$，从而 $c=y+e$。反之，若存在不同的 $e_1,e_2\in E$ 满足 $s(e_1)=s(e_2)$，则 $0\ne e_1+e_2\in\ker s=I$。发送零码字且错误为 $e_1$，或发送 $e_1+e_2$ 且错误为 $e_2$，接收方得到的都是 $e_1$，故无法唯一恢复发送码字。
+\end{proof}
+
+\section{单错与八元域}
+
+第 2.2 节已证 $g$ 不可约，故 $\mathbb F_2[x]/(g)$ 是八元域。令 $\alpha=[x]_g$，则 $1,\alpha,\alpha^2$ 构成该域在 $\mathbb F_2$ 上的一组基\cite[281,339]{judson2012}。由 $g\mid(x^7-1)$ 和 $g\nmid(x-1)$ 得 $\alpha^7=1$ 且 $\alpha\ne1$。因 7 为素数，$\alpha$ 的乘法阶为 7。
+
+第 $i+1$ 位单错的校验子为 $s(x^i)=\alpha^i$。当 $0\le i\le6$ 时，这七个幂恰好遍历八元域的非零元素。因此无错与单错组成的集合 $E=\{0,1,x,\ldots,x^6\}$ 是 $I$ 在 $R_7$ 中的完整陪集代表系。由纠错判据，$C$ 能纠正任意单错。
+
+从 $1$ 开始逐次乘 $x$，利用 $x^3\equiv 1+x\pmod g$ 降次，按 $s_0,s_1,s_2$ 的顺序记录余式系数，得到表~\ref{tab:syndrome}。
+
+\begin{table}[!ht]
 \centering
 \caption{无错和单错时的校验子}\label{tab:syndrome}
-\small\renewcommand{\arraystretch}{1.08}
+\small\renewcommand{\arraystretch}{.97}
 \begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}cccc@{}}
 \toprule
-错误位置 & 错误多项式 $e$ & 余数 $s(e)$ & 校验子系数串 \\
+错误位置 & 错误多项式 $e(x)$ & 余式 $s(e)$ & 校验子系数串 \\
 \midrule
 无错 & $0$ & $0$ & \bits{000} \\
 第 1 位 & $1$ & $1$ & \bits{100} \\
@@ -37,11 +54,12 @@ s(y)=s(c)+s(e)=s(e).
 \bottomrule
 \end{tabular*}
 \end{table}
-
 \clearpage
-\section{从校验矩阵定位单错}
+\endgroup
 
-把表中七个单错的校验子依次写成列。对于接收向量 $y=(y_0,\ldots,y_6)$，由 $s(y)=\sum_{i=0}^6y_i s(x^i)$ 得
+\section{校验矩阵和译码}
+
+将表~\ref{tab:syndrome} 中七个单错的校验子系数依次排成列。由 $s(y)=\sum_{i=0}^6y_i s(x^i)$ 得
 \begin{equation}\label{eq:check-matrix}
 \begin{pmatrix}s_0\\s_1\\s_2\end{pmatrix}
 =Hy^{\mathsf T},\qquad
@@ -51,51 +69,55 @@ H=\begin{pmatrix}
 0&0&1&0&1&1&1
 \end{pmatrix}.
 \end{equation}
-由 $\ker s=\varphi(C)$，$H$ 正是 $C$ 的校验矩阵。它的列恰好是所有非零三位二元向量，每个出现一次，这就给出了二元汉明码的标准构造\cite[2--3]{ucsd18}。
+$H$ 的前三列构成单位矩阵，故 $\operatorname{rank}H=3$。由 $\ker s=I=\varphi(C)$ 得
+\[
+C=\{y\in\mathbb F_2^7\mid Hy^{\mathsf T}=0\}\text{。}
+\]
+由于 $G$ 的各行均为码字，故 $GH^{\mathsf T}=0$。校验矩阵 $H$ 的列恰为所有非零三位二元向量，各出现一次，故 $C$ 是二元汉明码\cite[2--3]{ucsd18}。
 
-在至多一位出错的条件下，若校验子为零就保留接收向量，否则翻转与校验子相同的那一列所对应的位。将所得七位码字写成次数小于 7 的多项式，再除以 $g$，商就是原消息多项式。
+在至多一位出错的条件下，若 $Hy^{\mathsf T}=0$，则保留 $y$。若 $Hy^{\mathsf T}$ 等于 $H$ 的第 $j$ 列，则翻转 $y$ 的第 $j$ 位。由式~\eqref{eq:encoder}，将所得码字 $c$ 的标准代表元 $c(x)$ 在 $\mathbb F_2[x]$ 中除以 $g$，商即为消息多项式 $m(x)$。
 
 \begin{example}[第七位翻转]\label{ex:single}
-收到 \bits{1101001} 后，计算 $s(g+x^6)=1+x^2$。系数串 \bits{101} 对应 $H$ 的第七列。翻转第七位得到 \bits{1101000}，由 $(1+x+x^3)/g=1$ 恢复消息 \bits{1000}。
+接收串 \bits{1101001} 对应 $y(x)=1+x+x^3+x^6=g+x^6$。由 $x^6\equiv(1+x)^2=1+x^2\pmod g$ 得校验子 \bits{101}，与 $H$ 的第七列相同。翻转第七位得到 \bits{1101000}，由 $c(x)/g=1$ 恢复消息 \bits{1000}。
 \end{example}
 
-引言中的检查为什么漏掉了这次错误？将 $H$ 的第一行和第三行相加，得到 \bits{1011100}，对应的正是式~\eqref{eq:parity} 选出的四个位置\cite[8]{ucsd18}。具体地，
-\[
-  s_0=y_0+y_3+y_5+y_6,\qquad s_2=y_2+y_4+y_5+y_6.
-\]
-$y_5$ 和 $y_6$ 各出现两次，分别在 $\mathbb F_2$ 中抵消，故
-\[
-s_0+s_2=y_0+y_2+y_3+y_4.
-\]
-对于校验子 \bits{101}，有 $s_0+s_2=1+1=0$，单次检查通过。循环右移一位后，校验子变为 $x(1+x^2)\bmod g=1$，同一项检查就给出了 $1$。
+\section{三次循环校验与校验子的等价性}
 
-如果接收方只能重复做这一条奇偶检查，需要查几次？记原串、右移一位、右移两位的检查结果依次为 $a_0,a_1,a_2$（偶为 0，奇为 1）。由 $x^3\equiv 1+x\pmod g$，右移一次使校验子系数从 $(s_0,s_1,s_2)$ 变为 $(s_2,s_0+s_2,s_1)$。连续应用这一变换可得
+记 $a_j$ 为 $T^jy$ 的第 1、3、4、5 位的模二和，$j=0,1,2$。将式~\eqref{eq:check-matrix} 中 $H$ 的第一行与第三行相加，得到式~\eqref{eq:parity} 对应的校验向量 \bits{1011100}\cite[8]{ucsd18}，故
 \[
-a_0=s_0+s_2,\qquad a_1=s_1+s_2,\qquad a_2=s_0+s_1+s_2.
+a_0=y_0+y_2+y_3+y_4=s_0+s_2.
 \]
-反过来，在 $\mathbb F_2$ 中相加便能解出
+由式~\eqref{eq:shift} 及式~\eqref{eq:syndrome} 得 $s(Ty)=\alpha s(y)$。由 $\alpha^3=1+\alpha$，循环右移一位使校验子系数从 $(s_0,s_1,s_2)$ 变为 $(s_2,s_0+s_2,s_1)$。逐次代入并在 $\mathbb F_2$ 中解出各系数，得到
 \[
-s_0=a_1+a_2,\qquad s_1=a_0+a_2,\qquad s_2=a_0+a_1+a_2.
+\begin{aligned}
+a_0&=s_0+s_2, & a_1&=s_1+s_2, & a_2&=s_0+s_1+s_2,\\
+s_0&=a_1+a_2, & s_1&=a_0+a_2, & s_2&=a_0+a_1+a_2.
+\end{aligned}
 \]
-这三次检查能还原整个校验子。无错和七种单错共八种情形，两次奇偶检查至多区分四种，因此三次也是所需的最少次数。
+因此三次校验结果与校验子一一对应。引言中接收串 \bits{1101001} 的三次结果为 \bits{010}，对应校验子 \bits{101}。若仅第二位出错，三次结果为 \bits{011}，对应校验子 \bits{010}。
+
+若仅凭校验结果区分无错与七种单错，且每次校验只得到一个比特，则两次校验至多区分 $2^2=4$ 种情形。\newline
+上述三次校验能区分全部八种情形，故所需的最少次数为 3。
 
 \clearpage
-\section{最小距离与双错时的误纠}
+\section{最小距离与纠错边界}
 
 \begin{proposition}\label{prop:distance}
-所构造的循环码具有参数 $[7,4,3]$，可纠正任意单错。只做检错时，任意单错和双错都能被发现。
+$C$ 的参数为 $[7,4,3]$，能纠正任意单错。仅作检错时，任意单错和双错均可检出。
 \end{proposition}
 
 \begin{proof}
-向量中非零坐标的个数称为汉明重量。两个码字的距离等于其差的重量。线性码对减法封闭，且每个码字都是它自身与零码字之差，因此最小距离等于非零码字的最小重量。
+向量 $v$ 的汉明重量 $\operatorname{wt}(v)$ 为其非零坐标数。两个码字的汉明距离等于其差的重量。由于 $C$ 对减法封闭，且每个非零码字 $c$ 都可写为 $c-0$，故 $d_{\min}=\min_{c\in C\setminus\{0\}}\operatorname{wt}(c)$。
 
-重量为 1 的向量有非零校验子。重量为 2 的向量形如 $x^i+x^j$（$0\le i<j\le6$），其校验子 $\alpha^i+\alpha^j$ 也非零，因为在特征为 2 的域中，两个元素之和为零当且仅当它们相等。两类错误均可检出，且单错可以唯一定位。这两类向量都不在 $\ker s$ 中，而 $g$ 本身是重量为 3 的码字，故 $d_{\min}=3$。
+单错的校验子非零且两两不同，故可唯一纠正。对双错 $x^i+x^j$（$0\le i<j\le6$），因 $\alpha^i\ne\alpha^j$ 且域的特征为 2，故其校验子 $\alpha^i+\alpha^j$ 也非零。因此两类错误均可检出，且 $C$ 中没有重量为 1 或 2 的码字。又 $g=1+x+x^3$ 是重量为 3 的码字，故 $d_{\min}=3$。
 \end{proof}
 
-三个位置同时翻转就有可能漏检，例如 $e=g$。双错虽能检出，却无法仅凭校验子与单错区分。由于七个非零校验子已全部用尽，$\alpha^i+\alpha^j$ 必等于某个 $\alpha^\ell$。这里 $\ell$ 与 $i,j$ 都不同，否则一个单错的校验子就会为零。按单错表自动纠正，译码器会翻转原本正确的第 $\ell+1$ 位，得到另一个合法码字。
+三位同时出错则可能漏检。例如，$e(x)=g(x)$ 时有 $s(e)=0$。
+
+由于 $\alpha^0,\ldots,\alpha^6$ 遍历所有非零校验子，对任意双错 $x^i+x^j$，存在唯一的 $\ell\in\{0,\ldots,6\}$ 使 $\alpha^i+\alpha^j=\alpha^\ell$。因 $\alpha^i,\alpha^j$ 均非零，$\ell$ 不同于 $i,j$。按单错表译码将翻转原本正确的第 $\ell+1$ 位，所得向量校验子为零，却与原码字相差三位，故所有双错均被误纠。
 
 \begin{example}[前两位同时翻转]\label{ex:double}
-仍发送 \bits{1101000}。若前两位翻转，就会收到 \bits{0001000}。其校验子为 $s(x^3)=1+x$，即 \bits{110}。翻转第四位后得到 \bits{0000000}，译出的消息为 \bits{0000}，与原消息 \bits{1000} 不同。若发送全零码字且仅第四位翻转，接收方也会看到 \bits{0001000}。面对同一接收向量，任何译码器都无法同时正确处理这两种传输。
+发送 \bits{1101000} 并翻转前两位，或发送 \bits{0000000} 并仅翻转第四位，均得到 \bits{0001000}。其校验子为 $s(x^3)=1+x$，即 \bits{110}。按单错表翻转第四位得到 \bits{0000000}，译出消息 \bits{0000}，因而在前一种情形下误译了原消息 \bits{1000}。仅凭接收串无法区分这两种传输。
 \end{example}
 
-从整个接收空间看，每个码字连同由它翻转一位得到的七个向量构成一个半径为 1 的汉明球。最小距离为 3 保证这些球互不相交，而 $16(1+7)=128=2^7$，它们恰好覆盖所有七位向量。发生双错时，接收向量与原码字的距离为 2，已在原码字的球外，因而必落在另一个码字的球内。
+由 $d_{\min}=3$，以 16 个码字为中心、半径为 1 的汉明球两两不交。第 2.1 节的汉明界在此取等，即 $16(1+7)=2^7$，故这些球恰好覆盖 $\mathbb F_2^7$，$C$ 是完备码。双错使接收向量落在原码字的球外，因而必落入另一码字的球内。

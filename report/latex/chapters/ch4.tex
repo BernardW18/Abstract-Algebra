@@ -1,7 +1,15 @@
 % !TeX root = ../main.tex
-\section{从码字表核验最小距离}
+\section{实验设计与判定标准}
 
-四位消息只有 16 条，可以逐一编码。程序按式~\eqref{eq:encoder} 把消息中每个 1 对应的移位基向量逐位模二相加，得到 16 个不同的码字。将它们分别循环右移一位，所得集合与原集合相同。再对全部 $\binom{16}{2}=120$ 对不同码字逐位比较，得到表~\ref{tab:distances}。最小距离为 3，与命题~\ref{prop:distance} 一致。
+由第三章可知，$C$ 的最小距离为 3，能纠正任意单错。双错虽能检出，按单错表译码却必然误纠。为核验这些结论，程序按式~\eqref{eq:encoder} 对全部 16 条四位消息编码，检查码字是否互异、码字集合对循环右移是否封闭，再逐位比较全部 $\binom{16}{2}=120$ 个无序码字对，直接计算汉明距离。
+
+对每个码字，依次取无错、7 种单错和 $\binom{7}{2}=21$ 种双错，共模拟 $16\times(1+7+21)=464$ 次传输。一条消息与一组翻转位置确定一次传输，故例~\ref{ex:double} 中接收串相同的两次传输也分别计数。各类传输的次数由穷举范围决定，不能据此估计实际信道中各类错误的发生概率。
+
+译码器的唯一输入是七位接收串。它将对应的多项式除以 $g$ 求余，按表~\ref{tab:syndrome} 决定是否翻转及翻转哪一位，再将所得码字除以 $g$ 取商。校验子非零时记为检出，实际出错而校验子为零时记为漏检。译出消息与原消息相同记为恢复，译码器翻转了一位却未恢复原消息记为误纠。
+
+\section{码字结构与最小距离}
+
+码字表中 16 个码字互不相同，分别循环右移一位后所得集合与原集合相同。表~\ref{tab:distances} 中最小非零重量与最小距离均为 3，与命题~\ref{prop:distance} 一致。
 
 \begin{table}[htbp]
 \centering
@@ -10,13 +18,12 @@
 \input{generated/distances.tex}
 \end{table}
 
-表中第三列恰为第二列的 8 倍。固定非零码字 $u$，每个码字 $c$ 都与 $c+u$ 相距 $\operatorname{wt}(u)$，即 $u$ 的汉明重量。让 $c$ 遍历 16 个码字，每个无序对 $\{c,c+u\}$ 恰好出现两次。因此每个重量为 3 的码字贡献 8 对距离为 3 的码字，合计 $7\times8=56$ 对。
+距离为 $d$ 的码字对数恰为重量为 $d$ 的非零码字数的 8 倍。事实上，固定非零码字 $u$，对每个 $c\in C$，码字 $c$ 与 $c+u$ 的距离均为 $\operatorname{wt}(u)$。当 $c$ 遍历 $C$ 时，每个无序对 $\{c,c+u\}$ 恰好出现两次，故每个 $u$ 对应 $16/2=8$ 对。反过来，每对不同码字的和唯一确定 $u$。
 
-\section{无错、单错和双错传输}
-
-对每条消息，依次模拟无错、翻转一位和翻转两位，共有 $16\bigl(1+7+\binom{7}{2}\bigr)=464$ 次传输。每次固定一条消息和一组翻转位置。即便得到相同的接收向量，例~\ref{ex:double} 中的两种传输也分别计数。
-
-译码器只接收七位向量，按表~\ref{tab:syndrome} 处理校验子。实验记录校验子是否非零，再将译出消息与原消息比较。发生错误但校验子为零记作漏检。译码器翻转了某一位却未恢复原消息，记作误纠。
+\clearpage
+\begingroup
+\setlength{\intextsep}{.55em}
+\section{检错与纠错结果}
 
 \begin{table}[htbp]
 \centering
@@ -25,23 +32,25 @@
 \input{generated/transmissions.tex}
 \end{table}
 
-表~\ref{tab:transmissions} 中，112 次单错均得到纠正。336 次双错的校验子也都非零，却全部发生误纠。同一次传输可以同时计入“非零校验子”和“误纠”两列。各行次数由组合数决定，不能据此推断实际信道中各类错误的发生概率。
+表~\ref{tab:transmissions} 中，112 次单错与 336 次双错均产生非零校验子。按单错表译码时，前者全部恢复原消息，后者全部误纠，与第三章的推导一致。每次双错都同时计入“非零校验子”和“误纠”两列。
 
-\clearpage
-\section{哪些双错会使译码器翻转同一位}
+\section{双错时误翻位置的分布}
 
-在 336 次双错传输中，固定两个出错位置，改变原消息，译码器在 16 次传输中总会翻转同一位。这与 $s(c+e)=s(e)$ 一致。因此只需列出 $\binom{7}{2}=21$ 对出错位置，就能描述全部双错的译码结果。
+由 $s(c+e)=s(e)$，误翻位置只取决于两个出错位置。实验中每对出错位置在 16 条消息上得到的误翻位置均相同，故图~\ref{fig:double-errors} 只需列出 21 对出错位置。
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{generated/double_errors.pdf}
+\includegraphics[width=.85\linewidth]{generated/double_errors.pdf}
 \caption{双错位置与单错译码器误翻位置的对应关系}\label{fig:double-errors}
 \end{figure}
+\endgroup
 
-只读图~\ref{fig:double-errors} 的上三角，数字 4 出现在 $(1,2)$、$(3,6)$ 和 $(5,7)$ 三处。以第一对为例，两个单错校验子的模二和为 $\mathtt{100}+\mathtt{010}=\mathtt{110}$，恰好等于第四位单错的校验子。这就重现了例~\ref{ex:double} 中的误纠。
+图~\ref{fig:double-errors} 的上三角中，数字 4 出现在 $(1,2)$、$(3,6)$ 和 $(5,7)$ 三处。在例~\ref{ex:double} 中，第 1、2 位同时出错，两个单错的校验子之和为 $\mathtt{100}+\mathtt{010}=\mathtt{110}$，故译码器误翻第 4 位。
 
-为什么每个位置都恰好对应三对双错？记式~\eqref{eq:check-matrix} 中 $H$ 的第 $i$ 列为 $h_i$，固定译码器误翻的位置 $k$。任取 $i\ne k$，要让第 $i,j$ 位同时出错时译码器翻转第 $k$ 位，必须有
+记式~\eqref{eq:check-matrix} 中 $H$ 的第 $i$ 列为 $\mathbf{h}_i$，其中 $1\le i\le7$。固定 $t\in\{1,\ldots,7\}$，当第 $i$ 位与第 $j$ 位同时出错时，译码器误翻第 $t$ 位的充要条件为
 \[
-    h_i+h_j=h_k,\qquad\text{即}\qquad h_j=h_i+h_k.
+\mathbf{h}_i+\mathbf{h}_j=\mathbf{h}_t
+\quad\Longleftrightarrow\quad
+\mathbf{h}_j=\mathbf{h}_i+\mathbf{h}_t.
 \]
-右端非零，且与 $h_i,h_k$ 都不同。由 $H$ 的七列恰好列尽全部非零三位向量，$j$ 唯一确定。交换 $i,j$ 得到同一对，所以其余六个位置恰好配成三对。每一对都适用于全部 16 条消息，故每一位都被误翻 $3\times16=48$ 次，七位合计 $7\times48=336$ 次。
+任取 $i\ne t$，右端向量非零且不同于 $\mathbf{h}_i,\mathbf{h}_t$。由于 $H$ 的七列恰好遍历全部非零三位二元向量，满足条件的 $j$ 唯一。交换 $i,j$ 得到同一对，故其余六个位置恰好配成三对。每对出错位置均对应 16 条消息，因此每一位都被误翻 $3\times16=48$ 次。

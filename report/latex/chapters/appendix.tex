@@ -25,7 +25,7 @@ python -B -m unittest discover -s simulation/tests -v
 python -B -m simulation.export
 \end{lstlisting}
 
-\noindent\textbf{手算示例}\quad 第一条命令将消息 \bits{1000} 编为 \bits{1101000}，分别模拟例~\ref{ex:single} 和例~\ref{ex:double}。下表中的翻转位置从左往右计数，首位为第 1 位。
+\noindent\textbf{译码示例}\quad 第一条命令将消息 \bits{1000} 编为 \bits{1101000}，分别模拟例~\ref{ex:single} 中的单错和例~\ref{ex:double} 中的双错。位置从左向右编号，首位为第 1 位。
 
 \begin{center}
 \small
@@ -39,15 +39,15 @@ python -B -m simulation.export
 \end{tabular*}
 \end{center}
 
-\noindent\textbf{穷举与测试}\quad 第二条命令应给出 16 个不同码字，循环右移封闭，120 对码字的最小距离为 3。共 464 次传输，112 次单错均纠正，336 次双错均误纠，分组结果见表~\ref{tab:transmissions}。第三条命令运行 16 项测试，全部通过时末行显示 \texttt{OK}。
+\noindent\textbf{穷举与测试}\quad 第二条命令给出 16 个互异码字，码字集合对循环右移封闭，120 对码字的最小距离为 3。共模拟 464 次传输，16 次无错和 112 次单错均恢复原消息，336 次双错均被检出并误纠，见表~\ref{tab:transmissions}。第三条命令运行 16 项测试，全部通过时\mbox{末行显示 \texttt{OK}。}
 
 \medskip
-\noindent\textbf{数据文件}\quad 第四条命令将数据写入 \texttt{results/}。在 \texttt{tables/} 下，可用 \texttt{codewords.csv} 查码字，用 \texttt{syndromes.csv} 查校验子，用 \texttt{transmissions.csv} 核对传输统计。在 \texttt{figures/} 下打开 \texttt{double\_errors.svg} 即可查看图~\ref{fig:double-errors}。用电子表格软件导入数据时，宜将二进制串所在列设为文本，以保留开头的零。
+\noindent\textbf{数据文件}\quad 第四条命令将结果写入 \texttt{results/}，再次运行会覆盖同名文件。在 \texttt{tables/} 下，可用 \texttt{codewords.csv} 查码字，用 \texttt{syndromes.csv} 查校验子，用 \texttt{transmissions.csv} 核对传输统计。在 \texttt{figures/} 下打开 \texttt{double\_errors.svg} 即可查看图~\ref{fig:double-errors}。用电子表格软件导入数据时，宜将二进制串所在列设为文本，以保留前导零。
 
 \clearpage
 \section{编码与译码的实现}
 
-以下摘录自 \texttt{simulation/codec.py}，左侧行号与源文件一致。程序取 $N=7$、$K=4$，用 \texttt{G = (1, 1, 0, 1)} 存储 $g=1+x+x^3$ 的系数。下标 $i$ 对应 $x^i$，也就是从左数第 $i+1$ 位。\lstinline|^=| 表示按位异或并写回，在这里实现模二加法。
+以下摘录自 \texttt{simulation/codec.py}，行号与源文件一致。程序取 $N=7$、$K=4$。第 6 行的 \texttt{G = (1, 1, 0, 1)} 是生成多项式 $g=1+x+x^3$ 的系数元组，正文中的 $G$ 表示 $4\times7$ 生成矩阵。下标 $i$ 对应 $x^i$ 的系数，即从左数第 $i+1$ 位。\lstinline|^=| 以按位异或实现模二加法并写回结果。
 
 \begingroup
 \linespread{1.02}\selectfont
@@ -55,11 +55,11 @@ python -B -m simulation.export
 \lstinputlisting[firstline=15,lastline=38,firstnumber=15]{../../simulation/codec.py}
 \endgroup
 
-\noindent\texttt{syndrome} 取长除法返回的余数。程序预先在全零向量上逐一翻转七个位置，以各自的余数为键、位置为值建立字典 \texttt{SINGLE\_ERRORS}，即表~\ref{tab:syndrome} 的七个非零校验子所对应的查找表。译码器只接收七位串，不读取实际翻转位置。
+\noindent 函数 \texttt{syndrome} 在第 62 行取长除法返回的余数。第 66 行分别计算七个单错向量的余数，以余数为键、位置为值建立字典 \texttt{SINGLE\_ERRORS}，对应表~\ref{tab:syndrome} 的七个非零校验子。译码器的唯一输入是七位接收串。
 
 \begingroup
 \linespread{1.02}\selectfont
 \lstinputlisting[firstline=76,lastline=82,firstnumber=76,basicstyle=\footnotesize\ttfamily]{../../simulation/codec.py}
 \endgroup
 
-\noindent 第 81 行取商作为译出消息。是否误纠由仿真程序比较译出消息和原消息判定。
+\noindent 第 81 行将所得码字除以 $g$，取商作为译出消息。若译码器翻转了一位且译出消息与原消息不同，仿真程序记为误纠。
